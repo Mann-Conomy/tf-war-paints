@@ -1,0 +1,16 @@
+{
+	"extends": "@mann-conomy/tsconfig",
+	"compilerOptions": {
+		"outDir": "dist",
+		"resolveJsonModule": true
+	},
+	"include": [
+		"src/**/*",
+		"jest.d.ts"
+	],
+	"exclude": [
+		"node_modules",
+		"test/**/*",
+		"dist/**/*"
+	]
+}
