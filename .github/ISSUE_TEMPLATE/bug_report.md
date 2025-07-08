@@ -33,13 +33,13 @@ import { WarPaint } from "@mann-conomy/tf-war-paints";
 
 try {
     const paint = new WarPaint({ name: "Health and Hell" });
-    if (paint.eval()) {
-        const { id, name } = paint.find();
+    if (paint.eval(paint)) {
+        const { id, name } = paint.find(paint);
 
         console.log(id, name);
     }
 } catch (error) {
-    console.error("Error processing paint", error.message);
+    console.error("Error processing War Paint", error.message);
 }
 ```
 

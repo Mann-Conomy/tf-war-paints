@@ -2,7 +2,7 @@
  * Constants for invalid paint attributes.
  */
 export enum InvalidWarPaint {
-    Id = 0,
+    Id = -1,
     Name = "None"
 }
 

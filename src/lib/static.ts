@@ -67,7 +67,7 @@ export function find(warpaints: Record<PrototypeLanguage, IPaintAttributes[]>, w
             return attribute;
         }
 
-        throw new RangeError("No war paint was found with the specified id and name.");
+        throw new RangeError("No WarPaint was found with the specified id and name.");
     }
 
     const attribute = attributes.find(attribute => compareByIdOrName(attribute, paint));
@@ -75,7 +75,7 @@ export function find(warpaints: Record<PrototypeLanguage, IPaintAttributes[]>, w
         return attribute;
     }
 
-    throw new RangeError("No war paint was found with the specified id or name.");
+    throw new RangeError("No WarPaint was found with the specified id or name.");
 }
 
 /**

@@ -19,7 +19,7 @@ Provide a detailed description of the proposed feature or improvement. If applic
 
 ## Example Usage
 
-If applicable, provide an example of how the new feature or improvement would be configured in an WarPaint class.
+If applicable, provide an example of how the new feature or improvement would be configured in the WarPaint class.
 
 ```js
 import { createProviderUrl } from "../lib/utils";
