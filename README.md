@@ -1,6 +1,6 @@
 # tf-war-paints
 
-A static Node.js wrapper for Team Fortress 2's many War Paints
+A static Node.js wrapper for Team Fortress 2's many War Paints.
 
 [![npm version](https://img.shields.io/npm/v/@mann-conomy/tf-war-paints?style=flat-square&logo=npm)](https://npmjs.com/package/@mann-conomy/tf-war-paints)
 [![npm downloads](https://img.shields.io/npm/d18m/@mann-conomy/tf-war-paints?style=flat-square&logo=npm)](https://npmjs.com/package/@mann-conomy/tf-war-paints)
@@ -44,10 +44,9 @@ import { WarPaint } from "@mann-conomy/tf-war-paints";
 try {
     // Create a new War Paint to represent Health and Hell
     const paint = new WarPaint({ name: "Health and Hell" });
-
     // Evaluate the War Paint based on the provided name
     if (paint.eval()) {
-        // Retrieve the War Paint's particle id and name
+        // Retrieve the War Paint's id and name
         const { id, name } = paint.find();
 
         console.log(id, name); // 406, Health and Hell
@@ -65,10 +64,9 @@ import { WarPaint } from "@mann-conomy/tf-war-paints";
 try {
     // Create a new War Paint to represent Health and Hell Green
     const paint = { id: 407 };
-
     // Evaluate the War Paint based on the provided id
     if (WarPaint.eval(paint)) {
-        // Retrieve the War Paint's particle id and name
+        // Retrieve the War Paint's id and name
         const { id, name } = WarPaint.find(paint);
 
         console.log(id, name); // 407, Health and Hell Green

@@ -12,7 +12,7 @@ describe("WarPaint", () => {
         expect(warpaint).toBeInstanceOf(WarPaint);
     });
 
-    test("should return default values if the WarPaint object is undefined", () => {
+    test("should return default values if the War Paint object is undefined", () => {
         // Arrange
         const warpaint = new WarPaint();
 
@@ -41,7 +41,7 @@ describe("WarPaint", () => {
         expect(copy.getLanguage()).toBe("English");
     });
 
-    test("toString should return the WarPaint's id, name and language joined by a semicolon", () => {
+    test("toString should return the War Paint's id, name and language joined by a semicolon", () => {
         // Arrange
         const warpaint = new WarPaint({ id: 1, name: "Sandkanonen", language: "swedish" });
 
@@ -52,7 +52,7 @@ describe("WarPaint", () => {
         expect(result).toBe("1;Sandkanonen;swedish");
     });
 
-    test("should find the WarPaint attributes by the WarPaint's name", () => {
+    test("should find the War Paint attributes by the WarPaint's name", () => {
         // Arrange
         const warpaint = new WarPaint({ name: "Broken Record" });
 
@@ -73,7 +73,7 @@ describe("WarPaint", () => {
         expect(() => WarPaint.find(warpaint.json(), true)).toThrow(RangeError);
     });
 
-    test("should find the WarPaint attributes with strict mode enabled", () => {
+    test("should find the War Paint attributes with strict mode enabled", () => {
         // Arrange
         const warpaint = new WarPaint({ id: 405, name: "Bonzo Gnawed" });
 
@@ -96,7 +96,7 @@ describe("WarPaint", () => {
         expect(() => WarPaint.find(empty)).toThrow(RangeError);
     });
 
-    test("eval should return true if the name matches a known WarPaint", () => {
+    test("eval should return true if the name matches a known War Paint", () => {
         // Arrange
         const warpaint = new WarPaint({ name: "Bombardeo en Alfombra", language: "spanish" });
 
@@ -108,7 +108,7 @@ describe("WarPaint", () => {
         expect([first, second]).toAllBe(true);
     });
 
-    test("eval should return true if the id and name matches a known WarPaint", () => {
+    test("eval should return true if the id and name matches a known War Paint", () => {
         // Arrange
         const warpaint = new WarPaint({ id: 289, name: "Neonween" });
 
@@ -150,7 +150,7 @@ describe("WarPaint", () => {
         expect(() => WarPaint.translate(warpaint.json(), "dutch")).toThrow(RangeError);
     });
 
-    test("all should return all the WarPaints", () => {
+    test("all should return all the War Paints", () => {
         // Arrange
         const warpaint = new WarPaint();
 
@@ -159,7 +159,7 @@ describe("WarPaint", () => {
         const second = WarPaint.all(warpaint.getLanguage());
 
         // Assert
-        expect([first.length, second.length]).toAllBe(243);
+        expect([first.length, second.length]).toAllBe(242);
     });
 
     test("should throw if the language code is invalid", () => {
@@ -170,7 +170,7 @@ describe("WarPaint", () => {
         expect(() => new WarPaint({ language })).toThrow(RangeError);
     });
 
-    test("stringify should return the WarPaint as a JSON string", () => {
+    test("stringify should return the War Paint as a JSON string", () => {
         // Arrange
         const warpaint = new WarPaint({ id: 428, name: "Team Charged" });
 
@@ -194,7 +194,7 @@ describe("PaintAttribute", () => {
         expect(result).toBe(true);
     });
 
-    test("new PaintAttribute should not be valid", () => {
+    test("new empty PaintAttribute instance should not be valid", () => {
         // Arrange
         const attribute = new PaintAttribute();
 

@@ -2,7 +2,6 @@ import WarPaint from "../src/classes/warpaint";
 
 try {
     const paint = { id: 407 };
-    
     if (WarPaint.eval(paint)) {
         const { id, name } = WarPaint.find(paint);
 

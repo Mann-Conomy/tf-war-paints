@@ -33,8 +33,8 @@ import { WarPaint } from "@mann-conomy/tf-war-paints";
 
 try {
     const paint = new WarPaint({ name: "Health and Hell" });
-    if (paint.eval(paint)) {
-        const { id, name } = paint.find(paint);
+    if (paint.eval()) {
+        const { id, name } = paint.find();
 
         console.log(id, name);
     }

@@ -1,8 +1,7 @@
-import { WarPaint } from "../src/index";
+import WarPaint from "../src/classes/warpaint";
 
 try {
     const paint = new WarPaint({ name: "Health and Hell" });
-    
     if (paint.eval()) {
         const { id, name } = paint.find();
 

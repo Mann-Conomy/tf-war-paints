@@ -43,30 +43,30 @@ async function readPrototypeFile(base: string): Promise<string> {
 
 
 /**
- * Writes an array of WarPaint files to the specified directory.
- * @param Warpaints An array of WarPaint files.
+ * Writes an array of War Paint files to the specified directory.
+ * @param warpaints An array of War Paint files.
  * @returns A promise that resolves when all files have been saved.
  */
-async function writeWarPaintsFile(Warpaints: Record<string, PaintAttribute[]>, encoding: BufferEncoding): Promise<void> {
+async function writeWarPaintsFile(warpaints: Record<string, PaintAttribute[]>, encoding: BufferEncoding): Promise<void> {
     const dir = join(process.cwd(), "src/resources/static");
     const path = join(dir, "warpaints.json");
     await mkdir(dir, { recursive: true });
-    await writeFile(path, JSON.stringify(Warpaints), encoding);
+    await writeFile(path, JSON.stringify(warpaints), encoding);
 }
 
 /**
- * 
- * @param definition 
- * @returns 
+ * Determines whether a given string matches the expected War Paint ID format.
+ * @param definition A string that may represent a War Paint definition.
+ * @returns True if the string matches the War Paint ID format, otherwise false.
  */
 function isWarPaintId(definition: string): boolean {
     return /^9_\d+_field\s*\{\s*field_number:\s*\d+\s*\}$/.test(definition);
 }
 
 /**
- * 
- * @param value 
- * @returns 
+ * Checks whether the War Paint value indicates it is unused, based on its name.
+ * @param value The raw War Paint string value.
+ * @returns True if the War Paint name starts with a digit (indicating unused), otherwise false.
  */
 function isWarPaintUnused(value: string): boolean {
     const name = getWarPaintName(value);
@@ -74,19 +74,20 @@ function isWarPaintUnused(value: string): boolean {
 }
 
 /**
- * 
- * @param definition 
- * @param name 
- * @returns 
+ * Determines if a given definition and name together represent a valid and used War Paint.
+ * @param definition The War Paint definition string.
+ * @param name The War Paint name string.
+ * @returns True if it is a valid and used War Paint, otherwise false.
  */
 function isWarPaint(definition: string, name: string): boolean {
     return isWarPaintId(definition) && !isWarPaintUnused(name);
 }
 
 /**
- * 
- * @param definition 
- * @returns 
+ * Extracts the numeric ID from a War Paint definition string.
+ * @param definition The War Paint definition string (expected format: "9_<id>_field {...}").
+ * @returns The extracted War Paint ID as a number.
+ * @throws An error if the War Paint ID cannot be parsed from the definition.
  */
 function getWarPaintId(definition: string): number {
     const id = definition.split("_")[1];
@@ -94,13 +95,13 @@ function getWarPaintId(definition: string): number {
         return parseInt(id);
     }
 
-    throw new RangeError();
+    throw new RangeError("The War Paint definition does not contain a valid id");
 }
 
 /**
- * 
- * @param value 
- * @returns 
+ * Cleans and normalizes a War Paint name string by removing unwanted characters.
+ * @param value The raw War Paint name string.
+ * @returns The cleaned and trimmed War Paint name.
  */
 function getWarPaintName(value: string): string {
     const name = value.replace(/[^\p{L}\p{N}. ]/gu, "");
@@ -108,7 +109,7 @@ function getWarPaintName(value: string): string {
 }
 
 /**
- * Retrieves war paint attributes based on the provided tokens and filter.
+ * Retrieves War Paint attributes based on the provided tokens and filter.
  * @param tokens An object containing key-value pairs where keys are tokens and values are the corresponding translations.
  * @param filter A filter function to determine which attributes to include.
  * @returns An array of PaintAttribute objects.
@@ -136,8 +137,8 @@ function createWarPaintsObject(): Record<string, PaintAttribute[]> {
 }
 
 /**
- * Updates the war paints file by parsing Team Fortress 2 language files using tf-parser.
- * @returns A promise that resolves when the war paints file have been saved.
+ * Updates the War Paints file by parsing Team Fortress 2 language files using a VDF parser.
+ * @returns A promise that resolves when the War Paints file have been saved.
  */
 (async() => {
     const prototypeFiles = await getPrototypeFiles();

@@ -1,7 +1,7 @@
 {
   "name": "@mann-conomy/tf-war-paints",
   "version": "1.0.0",
-  "description": "A static Node.js wrapper for Team Fortress 2's many War Paints",
+  "description": "A static Node.js wrapper for Team Fortress 2's many War Paints.",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "exports": "./dist/index.js",
@@ -20,7 +20,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Mann-Conomy/tf-warpaints.git"
+    "url": "git+https://github.com/Mann-Conomy/tf-war-paints.git"
   },
   "keywords": [
     "nodejs",
@@ -35,9 +35,9 @@
   "author": "The Mann-Conomy Team",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/Mann-Conomy/tf-warpaints/issues"
+    "url": "https://github.com/Mann-Conomy/tf-war-paints/issues"
   },
-  "homepage": "https://github.com/Mann-Conomy/tf-warpaints#readme",
+  "homepage": "https://github.com/Mann-Conomy/tf-war-paints#readme",
   "devDependencies": {
     "@eslint/js": "^9.28.0",
     "@jest/globals": "^30.0.0",
