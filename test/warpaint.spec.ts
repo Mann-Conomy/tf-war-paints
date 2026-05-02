@@ -135,10 +135,11 @@ describe("WarPaint", () => {
     test("translate should throw an error if no translation exists", () => {
         // Arrange
         const warpaint = new WarPaint({ id: 266 });
+        const language = "pirate" as PrototypeLanguage;
 
         // Act and assert
-        expect(() => warpaint.translate("dutch")).toThrow(Error);
-        expect(() => WarPaint.translate(warpaint.json(), "dutch")).toThrow(Error);
+        expect(() => warpaint.translate(language)).toThrow(Error);
+        expect(() => WarPaint.translate(warpaint.json(), language)).toThrow(Error);
     });
 
     test("translate should throw if no constructor parameters is given", () => {
